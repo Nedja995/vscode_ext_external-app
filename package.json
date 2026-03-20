@@ -1,0 +1,84 @@
+{
+  "name": "external-app",
+  "displayName": "External App",
+  "description": "Launch and monitor external applications; list running system processes (Windows).",
+  "version": "0.0.1",
+  "publisher": "Nedja995",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "process",
+    "external",
+    "launcher",
+    "monitor"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "externalApp.listProcesses",
+        "title": "External App: List Running Processes"
+      },
+      {
+        "command": "externalApp.killProcess",
+        "title": "External App: Kill Process by PID"
+      },
+      {
+        "command": "externalApp.launchApp",
+        "title": "External App: Launch External Application"
+      },
+      {
+        "command": "externalApp.openPanel",
+        "title": "External App: Open Process Monitor Panel"
+      }
+    ],
+    "views": {
+      "explorer": [
+        {
+          "id": "externalAppProcesses",
+          "name": "Process Monitor",
+          "when": "true"
+        }
+      ]
+    },
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "externalApp.listProcesses"
+        },
+        {
+          "command": "externalApp.killProcess"
+        },
+        {
+          "command": "externalApp.launchApp"
+        },
+        {
+          "command": "externalApp.openPanel"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.37",
+    "@types/vscode": "^1.110.0",
+    "@typescript-eslint/eslint-plugin": "^8.57.1",
+    "@typescript-eslint/parser": "^8.57.1",
+    "@vscode/test-cli": "^0.0.10",
+    "@vscode/test-electron": "^2.5.2",
+    "eslint": "^9.39.4",
+    "typescript": "^5.9.3"
+  }
+}
