@@ -1,21 +1,12 @@
 {
   "name": "external-app",
   "displayName": "External App",
-  "description": "Launch and monitor external applications; list running system processes (Windows).",
-  "version": "0.0.1",
+  "description": "Launch and monitor external applications; embed windows via Win32 SetParent (Windows).",
+  "version": "0.0.2",
   "publisher": "Nedja995",
-  "engines": {
-    "vscode": "^1.90.0"
-  },
-  "categories": [
-    "Other"
-  ],
-  "keywords": [
-    "process",
-    "external",
-    "launcher",
-    "monitor"
-  ],
+  "engines": { "vscode": "^1.90.0" },
+  "categories": ["Other"],
+  "keywords": ["process", "external", "launcher", "monitor", "embed", "win32"],
   "activationEvents": [],
   "main": "./out/extension.js",
   "contributes": {
@@ -35,6 +26,16 @@
       {
         "command": "externalApp.openPanel",
         "title": "External App: Open Process Monitor Panel"
+      },
+      {
+        "command": "externalApp.embedWindow",
+        "title": "External App: Embed Window (Win32 SetParent)",
+        "category": "External App"
+      },
+      {
+        "command": "externalApp.detachWindow",
+        "title": "External App: Detach Embedded Window",
+        "category": "External App"
       }
     ],
     "views": {
@@ -48,24 +49,19 @@
     },
     "menus": {
       "commandPalette": [
-        {
-          "command": "externalApp.listProcesses"
-        },
-        {
-          "command": "externalApp.killProcess"
-        },
-        {
-          "command": "externalApp.launchApp"
-        },
-        {
-          "command": "externalApp.openPanel"
-        }
+        { "command": "externalApp.listProcesses" },
+        { "command": "externalApp.killProcess" },
+        { "command": "externalApp.launchApp" },
+        { "command": "externalApp.openPanel" },
+        { "command": "externalApp.embedWindow" },
+        { "command": "externalApp.detachWindow" }
       ]
     }
   },
   "scripts": {
     "vscode:prepublish": "npm run compile",
     "compile": "tsc -p ./",
+    "clean": "if exist out rmdir /s /q out",
     "watch": "tsc -watch -p ./",
     "pretest": "npm run compile && npm run lint",
     "lint": "eslint src",
